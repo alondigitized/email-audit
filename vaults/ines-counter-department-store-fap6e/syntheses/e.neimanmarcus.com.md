@@ -2,59 +2,57 @@
 kind: synthesis
 persona: ines-counter-department-store-fap6e
 brand: e.neimanmarcus.com
-reactions: 367
-through: 2026-11-18T22:11:40.000Z
+reactions: 410
+through: 2026-12-03T22:13:20.000Z
 created_at: 2026-05-25T18:21:08.211Z
-updated_at: 2026-11-19T20:19:47.630Z
+updated_at: 2026-12-04T20:21:42.387Z
 ---
 
-# ### Technical Audit — "Join InCircle & unlock benefits as you shop
+# It looks like you've provided a detailed review of an email campaign from Neiman Marcus, along with technical audit note
 
-**From:** NeimanMarcus@e.neimanmarcus.com | **ESP:** Salesforce Marketing Cloud (AMPscript)
+### Technical Audit Summary
 
----
+**From:** NeimanMarcus@e.neimanmarcus.com  
+**ESP:** Salesforce Marketing Cloud (AMPscript)
 
-### 1. Technical Summary
+**Issues Identified:**
+1. **Compliance Warnings:**
+   - Missing `List-Unsubscribe` headers
+   - Unknown DKIM/SPF status
+2. **AMPscript Variable Defects:**
+   - Potential identity tracking issues
+   - Potential campaign attribution issues
 
-The email is structurally sound but carries three compliance warnings from the relay layer (missing `List-Unsubscribe` headers, unknown DKIM/SPF status) and two AMPscript variable defects that could silently break identity tracking and campaign attribution.
+**Link & Tracking Issues:**
+- 36 click-redirect links skipped by QA probe (destination URLs and UTM parameters)
 
----
+### Action Items
 
-### 2. Link & Tracking Issues
+1. **Address Compliance Warnings:**
+   - Ensure `List-Unsubscribe` headers are included in all emails.
+   - Verify and update DKIM/SPF records to ensure proper authentication.
 
-**36 click-redirect links skipped by QA probe** — destination URLs and UTM parameters are not visible.
+2. **AMPscript Variable Defects:**
+   - Review and fix AMPscript variables to ensure proper identity tracking and campaign attribution.
 
----
+3. **Link & Tracking Issues:**
+   - Investigate and validate the destination URLs and UTM parameters for the 36 click-redirect links.
+   - Ensure all links are correctly tracked and UTM parameters are consistent and accurate.
 
-### 3. AMPscript & Data Issues
+### Additional Recommendations
 
-**AMPscript Variable Defects:**
+1. **Optimize Email Cadence:**
+   - Avoid sending multiple emails within a short timeframe (e.g., six emails in 48 hours) to prevent fatigue and improve open rates.
 
-- **Identity Tracking:** The email uses `%%MemberID%%` and `%%jobid%%` but does not include `%%_subscriberkey%%`. This omission can cause issues with identity resolution and campaign tracking in Salesforce Marketing Cloud.
-- **Campaign Attribution:** The email relies on `%%jobid%%` for tracking but does not use `%%_JobSubscriberID%%` or `%%_JobCustomerKey%%` for more granular campaign attribution.
+2. **Improve CTAs and Urgency:**
+   - Pair the "Apply Now" CTA with an earn incentive (e.g., "Earn double points on your first purchase by May 25").
+   - Use more specific and compelling secondary CTAs (e.g., "See What Circle 5 Unlocks").
 
-**Consolidated Data Extensions:**
+3. **Segmentation Improvements:**
+   - Segment the email list to send the "Check Your Status" version to existing members and the "Apply Now" version to non-members.
 
-- **DE Consolidation:** The email references multiple data extensions (`NM_Subscriber_New_Consolidated` and `NM_CRM_Feed`) that could be merged into a single sendable data extension to reduce per-recipient AMPscript execution overhead.
+4. **Visual and Content Enhancements:**
+   - Ensure the email renders cleanly without overlapping text or broken images.
+   - Use clear and specific language in the subject and preheader to improve open likelihood.
 
----
-
-### 4. Viewport Tags
-
-**Commented-out Viewport Tags:**
-
-- The email template contains three commented-out `<meta viewport>` lines, which should be pruned to reduce template debt and eliminate the risk of re-enabling `user-scalable=no`.
-
----
-
-### 5. Recommendations
-
-**P1** | Add `List-Unsubscribe` header | Add the `List-Unsubscribe` header to the email to comply with CAN-SPAM Act requirements and improve unsubscribe rates.
-
-**P2** | Verify DKIM/SPF status | Confirm that the sending domain has valid DKIM and SPF records to ensure proper email authentication and delivery.
-
-**P3** | Consolidate DE lookups | Merge `NM_Subscriber_New_Consolidated` and `NM_CRM_Feed` fields into the sendable DE to reduce per-recipient AMPscript execution overhead.
-
-**P3** | Prune commented-out viewport tags | Remove the three commented-out `<meta viewport>` lines to reduce template debt and eliminate the risk of re-enabling `user-scalable=no`.
-
-**P3** | Update AMPscript variables | Ensure that `%%_subscriberkey%%`, `%%_JobSubscriberID%%`, and `%%_JobCustomerKey%%` are used for identity tracking and campaign attribution to avoid silent failures in tracking and analytics.
+By addressing these technical and content-related issues, Neiman Marcus can improve the overall performance and effectiveness of their email campaigns.
