@@ -2,43 +2,65 @@
 kind: synthesis
 persona: vera-glow-beauty-fap6e
 brand: beauty.sephora.com
-reactions: 292
-through: 2026-11-17T14:15:16.000Z
+reactions: 334
+through: 2026-12-08T14:53:33.000Z
 created_at: 2026-08-01T18:21:50.950Z
-updated_at: 2026-11-18T20:18:20.364Z
+updated_at: 2026-12-09T20:21:41.958Z
 ---
 
-# It looks like the technical audit for the Sephora "Ends Today" email has been cut off. Here's a summary and conclusion b
+# It looks like the technical audit for the Sephora "Ends Today" email has been cut off. Here's a summary of the findings 
 
-### Summary of Technical Audit Findings
+### 2. Link & Tracking Issues
+- **Cannot fully assess**:
+  - The HTML is truncated before any `<a href>` tags appear.
+  - Click-tracking domain presence, redirect chain depth, and UTM parameter consistency cannot be confirmed or denied.
+  - Flag for full-source re-run.
 
-1. **Link & Tracking Issues**
-   - Cannot fully assess due to truncated source. Requires full HTML source for verification.
+### 3. Rendering & Accessibility
+- **`maximum-scale=1` on viewport meta — confirmed issue**:
+  - Blocks pinch-to-zoom on iOS/Android.
+  - WCAG 1.4.4 failure.
+  - **Recommendation**: Remove `maximum-scale=1`.
 
-2. **Rendering & Accessibility**
-   - **Viewport Meta Issue:** The `maximum-scale=1` in the viewport meta tag blocks pinch-to-zoom, failing WCAG 1.4.4.
-   - **Text Size Adjustment:** The `text-size-adjust: none` rule suppresses OS-level font scaling, overriding user accessibility preferences.
-   - **Meta Robots:** The `robots` meta value has an unnecessary space (`no index` instead of `noindex`).
-   - **Duplicate CSS Rules:** The `.appear` class is defined twice in the media query, adding unnecessary CSS payload.
+- **`text-size-adjust: none` applied to nearly all elements — confirmed issue**:
+  - Suppresses OS-level font scaling for users with low-vision settings.
+  - Overrides user accessibility preferences across the entire email body.
+  - **Recommendation**: Remove or adjust the `text-size-adjust: none` rule to ensure accessibility.
 
-3. **Personalization & Merge Tokens**
-   - Cannot assess due to truncated source. Requires full HTML source for verification.
+- **`robots` meta value has a space — minor**:
+  - Should be `noindex` (no space).
+  - **Recommendation**: Correct the meta value to `noindex`.
 
-4. **Compliance**
-   - **Sender Domain:** `shop@beauty.sephora.com` is a subdomain sender, expected for ESP delivery. DKIM/SPF/DMARC authentication cannot be verified from HTML alone.
-   - **Unsubscribe Link, Physical Address, and List-Unsubscribe Header:** Cannot confirm due to truncated source. These elements are typically in the body or footer.
+- **Duplicate `.appear` class definition — minor**:
+  - The `.appear` ruleset is declared twice identically within the `@media only screen and (max-width: 480px)` block.
+  - **Recommendation**: Remove one instance of the duplicate class definition.
 
-5. **Email-to-Site Continuity**
-   - Cannot assess due to truncated source. Requires full HTML source for verification.
+- **Alt text on images — cannot assess**:
+  - No `<img>` tags are visible in the truncated source.
 
-### Conclusion
+### 4. Personalization & Merge Tokens
+- **Cannot assess**:
+  - No body content visible in the truncated source.
+  - No merge tokens are visible in the `<head>` section.
+  - Full-source review needed to check for unfired/exposed tokens in body copy.
 
-The technical audit reveals several critical issues that need to be addressed to improve the email's accessibility and compliance:
+### 5. Compliance
+- **Sender domain:** `shop@beauty.sephora.com` — subdomain sender is expected for ESP delivery.
+  - DKIM/SPF/DMARC authentication cannot be verified from HTML alone (requires raw email headers).
 
-1. **Remove `maximum-scale=1` from the viewport meta tag** to allow pinch-to-zoom on mobile devices and comply with WCAG 1.4.4.
-2. **Remove or modify the `text-size-adjust: none` rule** to respect user accessibility settings.
-3. **Correct the `robots` meta value** to `noindex` without a space.
-4. **Remove duplicate `.appear` class definitions** to reduce CSS payload.
-5. **Review full HTML source** to ensure proper link tracking, personalization tokens, and compliance elements (unsubscribe link, physical address, List-Unsubscribe header).
+- **Unsubscribe link, physical address (CAN-SPAM §5), and List-Unsubscribe header — cannot confirm**:
+  - These are body/footer elements not yet visible in the truncated source.
 
-These changes will enhance the email's accessibility, user experience, and compliance with best practices.
+### 6. Email-to-Site Continuity
+- **Cannot assess**:
+  - No `<a href>` tags are present in the truncated source.
+
+### Summary of Recommendations
+1. **Remove `maximum-scale=1` from viewport meta** to allow pinch-to-zoom on mobile devices.
+2. **Remove or adjust the `text-size-adjust: none` rule** to ensure accessibility.
+3. **Correct the `robots` meta value to `noindex`**.
+4. **Remove one instance of the duplicate `.appear` class definition**.
+5. **Review full source for click-tracking, unsubscribe links, and personalization tokens**.
+6. **Verify sender domain authentication (DKIM/SPF/DMARC)** using raw email headers.
+
+By addressing these technical issues, the email can improve its accessibility, user experience, and compliance with best practices.
