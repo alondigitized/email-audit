@@ -2,63 +2,59 @@
 kind: synthesis
 persona: evie-budget-elf-fap6e
 brand: m.elfcosmetics.com
-reactions: 152
-through: 2026-10-29T17:04:44.000Z
+reactions: 187
+through: 2026-12-12T16:59:40.000Z
 created_at: 2026-05-29T18:20:45.614Z
-updated_at: 2026-11-03T20:19:32.207Z
+updated_at: 2026-12-16T20:20:41.711Z
 ---
 
-# ### Summary of Technical Audit for e.l.f. Cosmetics Birthday Email
+# It looks like the technical audit has provided a detailed breakdown of the email's technical aspects, including link tra
 
-#### 1. Technical Summary
-- **ESP:** Braze
-- **Font Stack Bug:** Empty font-family first value (`''` should be `'Jost'`)
-- **Empty `<title>` Tag:** Missed opportunity for personalization
-- **Nested Tables:** Minor issue with nested `nl-container` tables
-- **Positive Findings:** Proper use of `role="presentation"`, correct MSO conditional wrapping, and proper `alt` and `title` attributes on images
+### Key Findings
 
-#### 2. Link & Tracking Issues
-- **Braze Click-Wrapping:** Confirmed and expected
-- **UTM Verification:** Requires decoding the redirect chain
-
-#### 3. Rendering & Accessibility
-- **Font Stack Bug:** Confirmed and should be fixed
-- **Empty `<title>` Tag:** Minor issue, should be filled with a relevant title
-- **Nested Tables:** Minor issue, can cause Outlook line-height inheritance bugs
-
-#### 4. Personalization & Merge Tokens
-- **First-Name Merge Tag:** Absent in the preheader and hero row
-- **Birthday Month Validation:** Unverifiable from HTML alone, requires Braze Canvas/Campaign configuration review
-
-#### 5. Compliance (CAN-SPAM / Unsubscribe / Authentication)
-- **Physical Postal Address:** Unverifiable from truncated source
-- **Unsubscribe Link:** Unverifiable from truncated source
-- **List-Unsubscribe Header:** Unverifiable from truncated source
-- **Sending Domain:** `makeup@m.elfcosmetics.com`
+1. **Font-Stack Regression**: The font stack is malformed with an empty string at the beginning, which will prevent the intended font from rendering correctly.
+2. **Empty Title Tag**: The `<title>` tag is empty, which is a missed opportunity for personalization and can cause issues in some clients.
+3. **Nested Tables**: There is unnecessary nesting of `nl-container` tables, which can cause rendering issues in Outlook.
+4. **Personalization**: The email lacks a first-name merge tag in the preheader and hero row, reducing personalization effectiveness.
+5. **Unverifiable Elements**: The footer is truncated, so important elements like unsubscribe links and physical addresses cannot be verified.
 
 ### Recommendations
 
-1. **Fix Font Stack Bug:**
-   - Ensure the font stack is correctly set to `font-family: 'Jost', Verdana, sans-serif`.
+1. **Fix Font-Stack Regression**:
+   - Ensure the font stack is correctly formatted:
+     ```css
+     font-family: 'Jost', Verdana, sans-serif;
+     ```
+   - Remove the empty string at the beginning of the font stack.
 
-2. **Fill `<title>` Tag:**
-   - Add a relevant title tag to improve personalization and ensure proper rendering in clients that use it.
+2. **Add Personalization in Title Tag**:
+   - Populate the `<title>` tag with personalized content, such as:
+     ```html
+     <title>{{${first_name}}}, your birthday gift is waiting</title>
+     ```
 
-3. **Remove Nested Tables:**
-   - Simplify the table structure to avoid unnecessary DOM depth and potential Outlook issues.
+3. **Optimize Table Nesting**:
+   - Simplify the table structure to avoid unnecessary nesting. Ensure that `nl-container` tables are not nested within other elements unless necessary.
 
-4. **Add First-Name Merge Tag:**
-   - Include `{{${first_name}}}` in the preheader or hero row to enhance personalization.
+4. **Improve Personalization**:
+   - Add first-name merge tags in the preheader and hero row to enhance personalization:
+     ```html
+     <p>Happy birthday, {{${first_name}}}! A little something special for the squad...</p>
+     ```
 
-5. **Verify Compliance:**
-   - Ensure the full footer is present and includes the required CAN-SPAM elements, unsubscribe link, and List-Unsubscribe header.
+5. **Verify Unsubscribe and Compliance Elements**:
+   - Ensure the footer contains all necessary elements:
+     - Physical postal address
+     - Unsubscribe link
+     - List-Unsubscribe header
+   - Confirm these elements are present and functioning correctly.
 
-### Final Score
+### Summary
 
-**Technical Audit Score: 7/10**
+- **Font Fix**: Correct the font stack to ensure proper rendering.
+- **Title Tag**: Populate the `<title>` tag with personalized content.
+- **Table Structure**: Simplify nested tables for better rendering.
+- **Personalization**: Add first-name merge tags in key areas.
+- **Compliance**: Verify footer elements for CAN-SPAM and unsubscribe requirements.
 
-- **Positive Findings:** Proper use of `role="presentation"`, correct MSO conditional wrapping, and proper `alt` and `title` attributes on images.
-- **Minor Issues:** Empty `<title>` tag, nested tables, and font stack bug.
-- **Unverifiable:** Physical postal address, unsubscribe link, and List-Unsubscribe header due to truncated source.
-
-By addressing these issues, e.l.f. Cosmetics can improve the technical quality and user experience of their birthday email campaign.
+These changes will improve the email's technical performance, personalization, and compliance, leading to better user engagement and a more professional appearance.

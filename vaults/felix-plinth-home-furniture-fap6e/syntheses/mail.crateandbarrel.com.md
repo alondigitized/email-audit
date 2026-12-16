@@ -2,10 +2,10 @@
 kind: synthesis
 persona: felix-plinth-home-furniture-fap6e
 brand: mail.crateandbarrel.com
-reactions: 1519
-through: 2026-12-06T22:39:06.000Z
+reactions: 1562
+through: 2026-12-12T22:45:50.000Z
 created_at: 2026-05-16T18:19:07.018Z
-updated_at: 2026-12-07T20:19:24.853Z
+updated_at: 2026-12-16T20:19:28.708Z
 ---
 
 # ### Technical Audit: Crate & Barrel — Memorial Day Event Email
@@ -64,73 +64,59 @@ Apple Mail and Gmail on iOS will attempt an auto-invert that may distort the `#e
 ```
 Applies to every element including `<td>`, `<img>`, and `<span>`. Can collapse line-height on multi-line text blocks. Scope this to specific selectors.
 
----
-
-### 4. CSS & HTML Issues
-
-**4a. Redundant inline styles**
+**3f. ALL CAPS in Subject Line**
 ```html
-<div style="font-size: 14px; line-height: 1.4; margin-bottom: 10px;">
+<!-- Subject: STARTS NOW! Up to 60% off The Memorial Day Event + 2x Rewards! -->
 ```
-Inline styles are repeated in multiple elements. Move to a CSS class for consistency and maintainability.
+Using ALL CAPS in the subject line can be perceived as aggressive and may trigger spam filters. Consider rewriting the subject line to be more conversational and less urgent.
 
-**4b. Unnecessary `!important` declarations**
-```css
-.showmobile { width: 414px !important; }
-```
-Use `!important` sparingly. In this case, `100%` or `calc(100vw - 40px)` would be more appropriate.
-
-**4c. Unnecessary MSO conditional comments**
+**3g. No Preheader Text**
 ```html
-<!--[if mso]>
-<style>
-    .mso-hide { display: none !important; }
-</style>
-<![endif]-->
+<!-- No preheader text defined -->
 ```
-MSO conditional comments are redundant if the email is already designed for Outlook. Remove if not necessary.
-
-**4d. Missing `alt` attributes on images**
-```html
-<img src="image.jpg" width="600" height="400" />
-```
-Add descriptive `alt` attributes to all images for accessibility and SEO.
+The email lacks a preheader text, which is a missed opportunity to provide additional context and increase open rates. Add a concise preheader text that complements the subject line.
 
 ---
 
-### 5. Mobile Optimization
+### 4. Recommendations
 
-**5a. Horizontal overflow on small screens**
-```css
-.showmobile { width: 414px !important; }
+**4a. Rewrite the Subject Line**
+```html
+<!-- Subject: Memorial Day Sale Starts Now: 60% Off + 2x Rewards -->
 ```
-Adjust to `100%` or `calc(100vw - 40px)` to prevent overflow on small screens.
+This version removes the ALL CAPS and maintains urgency while being more conversational.
 
-**5b. Image scaling issues**
+**4b. Add Preheader Text**
+```html
+<!-- Preheader: Shop sofas, dining tables, and outdoor seating at up to 60% off this weekend. -->
+```
+This preheader text provides more context and encourages opens by highlighting specific categories.
+
+**4c. Remove `maximum-scale=1` from Viewport Meta**
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+```
+Removing `maximum-scale=1` will allow users to zoom in and out, improving accessibility.
+
+**4d. Consolidate Media Queries for Image Sizes**
 ```css
-@media only screen and (min-width: 768px) { img { max-width: 600px } }
 @media only screen and (min-width: 640px) { img { max-width: 640px } }
 ```
-Consolidate to a single rule to prevent image scaling issues on wide viewports.
+Consolidate the conflicting media queries to ensure images scale correctly on wide viewports.
 
----
-
-### 6. Performance
-
-**6a. Image optimization**
-```html
-<img src="image.jpg" width="600" height="400" />
+**4e. Update `.showmobile` to Use `calc(100vw - 40px)`**
+```css
+.showmobile { width: calc(100vw - 40px) !important; }
 ```
-Ensure images are optimized for email (compressed, resized, and served in the correct format). Use tools like TinyPNG or ImageOptim to reduce file sizes.
+This ensures `.showmobile` elements fit on small Android devices without causing horizontal overflow.
 
-**6b. CSS and HTML minification**
+**4f. Remove or Test Dark Mode Fallback**
 ```html
-<style>
-    .mso-hide { display: none !important; }
-</style>
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 ```
-Minify CSS and HTML to reduce file size and improve load times.
+Either remove these meta tags or add a tested dark-mode media query to ensure proper rendering in dark mode clients.
 
----
-
-###
+**4g. Scope `line-height` Override to Specific Selectors**
+```css
+p, h1, h2, h3, h4,
