@@ -2,10 +2,10 @@
 kind: synthesis
 persona: felix-plinth-home-furniture-fap6e
 brand: mail.crateandbarrel.com
-reactions: 1562
-through: 2026-12-12T22:45:50.000Z
+reactions: 1597
+through: 2026-12-17T14:19:05.000Z
 created_at: 2026-05-16T18:19:07.018Z
-updated_at: 2026-12-16T20:19:28.708Z
+updated_at: 2026-12-19T20:19:23.194Z
 ---
 
 # ### Technical Audit: Crate & Barrel — Memorial Day Event Email
@@ -64,59 +64,71 @@ Apple Mail and Gmail on iOS will attempt an auto-invert that may distort the `#e
 ```
 Applies to every element including `<td>`, `<img>`, and `<span>`. Can collapse line-height on multi-line text blocks. Scope this to specific selectors.
 
-**3f. ALL CAPS in Subject Line**
+**3f. Unclosed `<span>` tags**
 ```html
-<!-- Subject: STARTS NOW! Up to 60% off The Memorial Day Event + 2x Rewards! -->
+<span style="font-size:14px; color:#000000;">Up to 60% off
 ```
-Using ALL CAPS in the subject line can be perceived as aggressive and may trigger spam filters. Consider rewriting the subject line to be more conversational and less urgent.
+Unclosed `<span>` tags can cause rendering issues. Ensure all tags are properly closed.
 
-**3g. No Preheader Text**
+**3g. Inline CSS styling**
 ```html
-<!-- No preheader text defined -->
+<td style="font-size:14px; color:#000000;">
 ```
-The email lacks a preheader text, which is a missed opportunity to provide additional context and increase open rates. Add a concise preheader text that complements the subject line.
+Inline CSS styling can make the email harder to maintain and update. Consider moving styles to a CSS block or class.
+
+**3h. Missing alt text for images**
+```html
+<img src="image.jpg" />
+```
+Missing `alt` text can cause accessibility issues. Ensure all images have descriptive `alt` text.
 
 ---
 
 ### 4. Recommendations
 
-**4a. Rewrite the Subject Line**
-```html
-<!-- Subject: Memorial Day Sale Starts Now: 60% Off + 2x Rewards -->
-```
-This version removes the ALL CAPS and maintains urgency while being more conversational.
-
-**4b. Add Preheader Text**
-```html
-<!-- Preheader: Shop sofas, dining tables, and outdoor seating at up to 60% off this weekend. -->
-```
-This preheader text provides more context and encourages opens by highlighting specific categories.
-
-**4c. Remove `maximum-scale=1` from Viewport Meta**
+**4a. Remove `maximum-scale=1` from viewport meta**
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 ```
-Removing `maximum-scale=1` will allow users to zoom in and out, improving accessibility.
 
-**4d. Consolidate Media Queries for Image Sizes**
+**4b. Consolidate conflicting image max-width media queries**
 ```css
 @media only screen and (min-width: 640px) { img { max-width: 640px } }
 ```
-Consolidate the conflicting media queries to ensure images scale correctly on wide viewports.
 
-**4e. Update `.showmobile` to Use `calc(100vw - 40px)`**
+**4c. Update `.showmobile` to use `100%` or `calc(100vw - 40px)`**
 ```css
-.showmobile { width: calc(100vw - 40px) !important; }
+.showmobile { width: 100%; }
 ```
-This ensures `.showmobile` elements fit on small Android devices without causing horizontal overflow.
 
-**4f. Remove or Test Dark Mode Fallback**
+**4d. Remove dark mode opt-out or add a tested dark-mode media query**
 ```html
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 ```
-Either remove these meta tags or add a tested dark-mode media query to ensure proper rendering in dark mode clients.
 
-**4g. Scope `line-height` Override to Specific Selectors**
+**4e. Scope wildcard `line-height` override to specific selectors**
 ```css
-p, h1, h2, h3, h4,
+p, h1, h2, h3, h4, h5, h6 { line-height: 1.5; }
+```
+
+**4f. Ensure all tags are properly closed**
+```html
+<span style="font-size:14px; color:#000000;">Up to 60% off</span>
+```
+
+**4g. Move inline CSS to a CSS block or class**
+```html
+<td class="text-style">Up to 60% off</td>
+```
+
+**4h. Add descriptive `alt` text for images**
+```html
+<img src="image.jpg" alt="Coastal Living Collection" />
+```
+
+---
+
+### 5. Final Assessment
+
+**Business Impact Score:** 8/10
